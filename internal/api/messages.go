@@ -18,6 +18,15 @@ type entriesResponse struct {
 	Entries model.Entries `json:"entries"`
 }
 
+// filteredEntriesResponse is what the entries endpoints send. Entries is `any`
+// rather than model.Entries because it may hold the result of
+// FieldSet.FilterJSON (a pruned generic value) instead of the original slice
+// when the "fields" query parameter is used.
+type filteredEntriesResponse struct {
+	Total   int `json:"total"`
+	Entries any `json:"entries"`
+}
+
 type integrationsStatusResponse struct {
 	HasIntegrations bool `json:"has_integrations"`
 }
